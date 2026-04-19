@@ -1,0 +1,59 @@
+<main class="page">
+  <h1>Cadastro de Cidades</h1>
+
+  <p-toolbar styleClass="mb-3">
+    <ng-template pTemplate="left">
+      <button pButton type="button" icon="pi pi-plus" label="Adicionar Cidade" (click)="abrirDialogNovaCidade()"></button>
+    </ng-template>
+  </p-toolbar>
+
+  <p-table [value]="cidades" dataKey="id" [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>UF</th>
+        <th>Capital</th>
+        <th style="width: 180px;">Ações</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-cidade>
+      <tr>
+        <td>{{ cidade.id }}</td>
+        <td>{{ cidade.nome }}</td>
+        <td>{{ cidade.uf }}</td>
+        <td>{{ cidade.capital ? 'Sim' : 'Não' }}</td>
+        <td class="actions">
+          <button pButton type="button" icon="pi pi-pencil" class="p-button-sm p-button-warning" (click)="abrirDialogEdicao(cidade)"></button>
+          <button pButton type="button" icon="pi pi-trash" class="p-button-sm p-button-danger" (click)="excluirCidade(cidade)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog
+    [header]="modoEdicao ? 'Editar Cidade' : 'Adicionar Cidade'"
+    [modal]="true"
+    [(visible)]="cidadeDialogVisivel"
+    [style]="{ width: '30rem' }">
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input id="nome" pInputText [(ngModel)]="cidadeAtual.nome" />
+    </div>
+
+    <div class="field">
+      <label for="uf">UF</label>
+      <input id="uf" pInputText maxlength="2" [(ngModel)]="cidadeAtual.uf" />
+    </div>
+
+    <div class="field-inline">
+      <p-checkbox inputId="capital" [binary]="true" [(ngModel)]="cidadeAtual.capital"></p-checkbox>
+      <label for="capital">Capital</label>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <button pButton type="button" label="Cancelar" class="p-button-text" (click)="cidadeDialogVisivel = false"></button>
+      <button pButton type="button" label="Salvar" (click)="salvarCidade()"></button>
+    </ng-template>
+  </p-dialog>
+</main>
